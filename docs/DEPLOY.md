@@ -6,6 +6,12 @@ The image is built **natively on the arm64 deploy host** by
 that script renders `.env`, fast-forwards the checkout to the deploy commit, and
 runs `docker compose up -d --build`.
 
+**Switched off.** Both services carry `scale: 0` in `docker-compose.yml`, so the deploy
+leaves nothing running: no scheduled pass and no bot. The deploy still builds, checks the
+settings and backs up the database, and a pass can be run by hand with
+`docker compose run --rm depas-bot depas watch`. Delete the two `scale: 0` lines to turn
+it back on.
+
 Standing up your own copy from a clone — bot, chat, settings — is
 [SELF-HOSTING.md](SELF-HOSTING.md); this file is how this one is wired.
 
@@ -155,6 +161,8 @@ Five copies of a database that grows is disk the space check has to see; `du -sh
 data/backups` is the first place to look if the check starts refusing.
 
 ## Schedule
+
+Paused while `depas-cron` is at `scale: 0` (see the top of this file).
 
 `deploy/crontab` drives supercronic inside `depas-cron`:
 

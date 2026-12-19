@@ -59,6 +59,10 @@ Wiring it to your own Telegram chat and running it hourly on a box of your own i
 
 ## How it works
 
+> **Paused.** The deployed copy runs nothing: both containers are at `scale: 0` in
+> `docker-compose.yml`, so there is no scheduled pass and no bot. See
+> [docs/DEPLOY.md](docs/DEPLOY.md) to switch it back on.
+
 Scraping is two-stage, because detail pages are expensive:
 
 - **`scrape`** — cheap breadth from search-result cards.
