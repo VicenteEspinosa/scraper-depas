@@ -12,6 +12,12 @@ settings and backs up the database, and a pass can be run by hand with
 `docker compose run --rm depas-bot depas watch`. Delete the two `scale: 0` lines to turn
 it back on.
 
+While paused, the deploy's image reaper finds nothing to reap — it names the old image
+through the running containers, and there are none — so each deploy leaves the previous
+`depas:local` behind until free space drops under `MIN_FREE_MB` and the reclaim step
+clears it. Few deploys are expected while it is off; `docker image prune` clears them by
+hand.
+
 Standing up your own copy from a clone — bot, chat, settings — is
 [SELF-HOSTING.md](SELF-HOSTING.md); this file is how this one is wired.
 
