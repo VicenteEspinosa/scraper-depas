@@ -1,8 +1,14 @@
 # The Telegram bot
 # long-polls getUpdates, so nothing inbound is needed: no published port, no
 # cloudflared route. Add one only if the bot ever moves to webhooks.
+#
+# Both services are switched off with `scale: 0`: the next `docker compose up -d` stops
+# and removes their containers, while `docker compose run --rm depas-bot ...` (the
+# deploy's config check and backup, or a manual `depas watch`) still works.
+# Delete the two `scale: 0` lines to switch them back on.
 services:
   depas-cron:
+    scale: 0
     build: .
     image: depas:local
     container_name: depas-cron
@@ -18,6 +24,7 @@ services:
   # Replies to portal links posted in the group. Long-polls getUpdates, so it
   # needs no port and nothing needs to reach it. Same image as the cron sidecar.
   depas-bot:
+    scale: 0
     build: .
     image: depas:local
     container_name: depas-bot
